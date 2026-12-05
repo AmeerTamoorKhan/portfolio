@@ -117,7 +117,7 @@
     background-image: radial-gradient(circle at 1px 1px, #fff 1.2px, transparent 0); background-size:16px 16px; }
   .card .thumb svg.art { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
   .card .thumb .art * { transform-box: fill-box; }
-  .card .thumb .art .a-spin, .card .thumb .art .a-sway, .card .thumb .art .a-wave, .card .thumb .art .a-grow, .card .thumb .art .a-node, .card .thumb .art .a-pulse { transform-box: view-box; }
+  .card .thumb .art .a-spin, .card .thumb .art .a-sway, .card .thumb .art .a-wave, .card .thumb .art .a-grow, .card .thumb .art .a-node, .card .thumb .art .a-pulse, .card .thumb .art .a-sweep { transform-box: view-box; }
   .art .a-scan { animation: aScan 3.2s linear infinite; }
   @keyframes aScan { from { transform: translateY(0); } to { transform: translateY(200px); } }
   .art .a-pop { animation: aPop 4.8s ease-in-out infinite both; }
@@ -140,6 +140,17 @@
   @keyframes aWave { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
   .art .a-clip { offset-path: path('M98 108 C96 40 224 40 222 108'); offset-rotate: auto; animation: aClip 4s ease-in-out infinite alternate; }
   @keyframes aClip { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  .art .a-clip2 { offset-path: path('M70 150 V112 A80 80 0 0 1 230 112 V150'); offset-rotate: auto; animation: aClip 4.6s ease-in-out infinite alternate; }
+  .art .a-heat { animation: aHeat 3s ease-in-out infinite; }
+  @keyframes aHeat { 0%,100% { opacity:.95; } 50% { opacity:.35; } }
+  .art .a-sweep { animation: aSweep 3.4s ease-in-out infinite alternate; transform-box: view-box; }
+  @keyframes aSweep { from { transform: rotate(-14deg); } to { transform: rotate(18deg); } }
+  .art .a-wind { stroke-dasharray: 30 120; animation: aWind 2s linear infinite; }
+  @keyframes aWind { from { stroke-dashoffset: 150; } to { stroke-dashoffset: 0; } }
+  .art .a-drag { animation: aDrag 3s ease-in-out infinite; }
+  @keyframes aDrag { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-22px,-14px); } }
+  .art .a-blinkeye { animation: aEye 4s infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes aEye { 0%,92%,100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
   .art .a-draw { animation: aDraw 4s ease-in-out infinite; }
   @keyframes aDraw { 0% { stroke-dashoffset: 380; } 60%,100% { stroke-dashoffset: 0; } }
   .art .a-type { animation: aType 4s ease-out infinite both; }
@@ -321,10 +332,14 @@
      'A plant that looks after itself: an Arduino UNO Q reads temperature, humidity, light, soil and load sensors, and a vision-language model decides when to run the pump, fan and grow light — with mood, care journal and history charts.',
      ['Arduino UNO Q','VLM control','Sensors & actuators'],
      [['Open dashboard ↗','https://tamagachi.atkhan.info/']], ['#3f9b5b','#256b3c'],'tama','Live'],
-    ['hair','Robotics · Simulator','Shear — Robotic Haircut Simulator',
-     'Closed-loop robotic haircutting in the browser: a guard-adjusting clipper on a 5/6-DOF arm or ring gantry cuts physically simulated strand hair to a target style, with scalp coverage planning, IK, force-regulated contact, head tracking and speed-and-separation safety.',
-     ['Strand physics','Inverse kinematics','Safety control','WebGL'],
-     [['Code & docs','https://github.com/AmeerTamoorKhan/robotic-haircut-simulator']], ['#8a5fb0','#4b2d6e'],'shear','Simulator'],
+    ['hair','Robotics · Simulator','Shear — Robotic Haircutting',
+     'A robot cuts a client\'s hair with a guarded clipper, seeing the hair only through camera scans: it compares each scan with the target style, cuts against the grain where hair is too long, and rescans until it matches — with coverage planning, force control, latency compensation and speed-and-separation safety.',
+     ['5-DOF arm / 6-DOF gantry','Force control','Head tracking','Safety'],
+     [['Open simulator ↗','https://robotic-haircutting.atkhan.info/'],['Code','https://github.com/AmeerTamoorKhan/robotic-haircut-simulator']], ['#2f8a9e','#183f4c'],'robocut','Live'],
+    ['hair','Physics · Simulator','Strand Hair Simulator',
+     'Real-time strand-based hair physics: sculpt a head and comb its hair. Tune length, waves, curl, frizz and clumping, set stiffness, damping, gravity and wind, trigger shakes, nods and hair flips, and drag the hair directly.',
+     ['Strand physics','Real-time 3D','Interactive'],
+     [['Open simulator ↗','https://hair-simulator.atkhan.info/']], ['#8a5fb0','#4b2d6e'],'hairsim','Live'],
     ['hair','Robotics · Talk','Toward Intelligent Robotic Haircutting',
      'IWMMA 2026 talk: from CNC-style precision automation to vision-language-action models. Self-running visuals for hair physics, toolpaths, head tracking under latency, safety events and robot fleets.',
      ['Interactive slides','IWMMA 2026'],

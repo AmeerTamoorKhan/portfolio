@@ -161,7 +161,51 @@ window.THUMBS = (() => {
     return svg(`${e}${pulses}${n}<text x="160" y="186" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="${W}.85)">${label}</text>`);
   };
 
+  // --- Strand Hair Simulator: long wavy strands swaying in wind, cursor dragging a lock
+  let locks = '';
+  const hc = ['#3a2416', '#5a3a22', '#7a5130', '#2b1a10'];
+  for (let i = 0; i < 22; i++) {
+    const a = Math.PI * (0.05 + 0.9 * i / 21), rx = 150 - 44 * Math.cos(a), ry = 84 - 46 * Math.sin(a);
+    const side = rx < 150 ? -1 : 1, len = 70 + (i % 4) * 14;
+    const ex = rx + side * (18 + (i % 3) * 8), ey = ry + len;
+    locks += `<path class="a-wave" style="animation-delay:${(i % 6) * 0.18}s;transform-origin:${rx.toFixed(1)}px ${ry.toFixed(1)}px"
+      d="M${rx.toFixed(1)} ${ry.toFixed(1)} C${(rx + side * 26).toFixed(1)} ${(ry + len * 0.3).toFixed(1)} ${(rx - side * 10).toFixed(1)} ${(ry + len * 0.62).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}"
+      stroke="${hc[i % 4]}" stroke-width="${(2 + (i % 3) * 0.8).toFixed(1)}" fill="none" stroke-linecap="round"/>`;
+  }
+  const hairsim = svg(`
+    <g stroke="${W}.5)" stroke-width="1.6" stroke-linecap="round" fill="none">
+      <path class="a-wind" d="M210 50 h60 q12 0 12 -10"/><path class="a-wind" style="animation-delay:.5s" d="M222 80 h70"/><path class="a-wind" style="animation-delay:1s" d="M206 110 h54 q10 0 10 8"/></g>
+    <g class="a-sway" style="transform-origin:150px 190px">
+      ${locks}
+      <ellipse cx="150" cy="96" rx="40" ry="48" fill="#f0c7a6"/>
+      <path d="M106 96 C102 40 198 40 194 96 C186 66 114 66 106 96z" fill="#4a2e1a"/>
+      <g class="a-blinkeye"><ellipse cx="136" cy="100" rx="4" ry="5" fill="#2b2721"/><ellipse cx="164" cy="100" rx="4" ry="5" fill="#2b2721"/></g>
+      <path d="M140 122 Q150 129 160 122" stroke="#b0566a" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+    <g class="a-drag"><path d="M0 0 v18 l5 -5 l4 9 l4 -2 l-4 -9 h7z" fill="#fff" stroke="#2b2721" stroke-width="1.2" transform="translate(222 140)"/></g>
+    <g font-family="Space Mono,monospace" font-size="9" fill="${W}.88)"><text x="18" y="190">12k strands · 60 fps</text><text x="302" y="190" text-anchor="end">wind ▸ 0.6</text></g>`);
+
+  // --- Robotic haircutting: ring gantry with clipper carriage, camera scan beam, error heat map
+  let heat = '';
+  const hcol = ['#ff6b6b', '#ffd166', '#7ae582', '#ffd166', '#ff6b6b', '#7ae582', '#7ae582', '#ffd166', '#ff6b6b', '#7ae582'];
+  for (let i = 0; i < 10; i++) {
+    const a = Math.PI * (0.16 + 0.68 * i / 9), x = 150 - 44 * Math.cos(a), y = 112 - 46 * Math.sin(a);
+    heat += `<circle class="a-heat" style="animation-delay:${(i * 0.27).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${hcol[i]}"/>`;
+  }
+  const robocut = svg(`
+    <defs><linearGradient id="scan" x1="1" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9ff0ff" stop-opacity=".55"/><stop offset="1" stop-color="#9ff0ff" stop-opacity="0"/></linearGradient></defs>
+    <path d="M70 168 V112 A80 80 0 0 1 230 112 V168" fill="none" stroke="${W}.9)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M70 168 V112 A80 80 0 0 1 230 112 V168" fill="none" stroke="#183f4c" stroke-width="1.5" stroke-dasharray="2 6"/>
+    <rect x="56" y="166" width="28" height="10" rx="3" fill="#fff"/><rect x="216" y="166" width="28" height="10" rx="3" fill="#fff"/>
+    <ellipse cx="150" cy="120" rx="50" ry="58" fill="#f0c7a6"/>
+    <path d="M98 116 C92 46 208 46 202 116 C194 78 106 78 98 116z" fill="#3a2a22"/>
+    ${heat}
+    <g class="a-sweep" style="transform-origin:282px 34px"><path d="M282 34 L190 70 L214 112 z" fill="url(#scan)"/></g>
+    <rect x="266" y="22" width="34" height="24" rx="5" fill="#fff"/><circle cx="283" cy="34" r="7" fill="#183f4c"/><circle cx="283" cy="34" r="3" fill="#9ff0ff"/>
+    <g class="a-clip2"><g transform="translate(-14 -10)"><rect width="28" height="20" rx="5" fill="#ffe08a"/><rect x="6" y="15" width="16" height="7" rx="2" fill="#fff"/></g></g>
+    <g font-family="Space Mono,monospace" font-size="9" fill="${W}.9)"><text x="18" y="190">scan 3 · err 2.1 mm</text><text x="302" y="190" text-anchor="end">F 2.1 N · safe ●</text></g>`);
+
   return {
+    hairsim, robocut,
     halm, ibis, tama, shear, iwmma, wheatseg, leafcast, htmlab,
     easynnr: net('fit_easy_nnr(y ~ ., data)', '#ffe08a'),
     nn: net('input → hidden → output', '#e8963f'),
