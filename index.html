@@ -598,7 +598,13 @@
   let mode='intro', vp=0, lastStep=0;
   const STEP=0.022, THROTTLE=55;
   function setMode(m){ mode=m; document.documentElement.style.overflow = document.body.style.overflow = (m==='intro'?'hidden':''); }
-  setMode('intro');
+  // Skip the pinned intro whenever the page is already past the hero — a reload with the
+  // browser's restored scroll position, a #anchor URL, or a nav-link jump. Locking scroll
+  // there would leave the visitor stuck mid-page.
+  function skipIntro(){ vp=tgtP=curP=1; setMode('released'); }
+  const pastHero = () => window.scrollY > 40;
+  if(pastHero() || (location.hash && location.hash!=='#home')) skipIntro(); else setMode('intro');
+  window.addEventListener('pageshow', ()=>{ if(mode==='intro' && pastHero()) skipIntro(); });
   function feed(dir){
     const now=performance.now();
     if(now-lastStep<THROTTLE) return;
@@ -668,6 +674,7 @@
   R.setAnimationLoop(loop);
   let ticking=false;
   window.addEventListener('scroll', ()=>{
+    if(mode==='intro' && pastHero()) skipIntro();
     if(ticking) return; ticking=true;
     requestAnimationFrame(()=>{
       ticking=false;
