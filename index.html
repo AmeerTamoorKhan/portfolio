@@ -111,7 +111,54 @@
   .card { display:flex; flex-direction:column; position:relative; }
   .card .thumb::before { content:''; position:absolute; inset:0; opacity:.16;
     background-image: radial-gradient(circle at 1px 1px, #fff 1.2px, transparent 0); background-size:16px 16px; }
-  .card .thumb svg { position:absolute; right:18px; bottom:16px; width:46px; height:46px; opacity:.85; }
+  .card .thumb svg.art { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .card .thumb .art * { transform-box: fill-box; }
+  .card .thumb .art .a-spin, .card .thumb .art .a-sway, .card .thumb .art .a-wave, .card .thumb .art .a-grow, .card .thumb .art .a-node, .card .thumb .art .a-pulse { transform-box: view-box; }
+  .art .a-scan { animation: aScan 3.2s linear infinite; }
+  @keyframes aScan { from { transform: translateY(0); } to { transform: translateY(200px); } }
+  .art .a-pop { animation: aPop 4.8s ease-in-out infinite both; }
+  @keyframes aPop { 0%,8% { opacity:0; } 18%,82% { opacity:1; } 92%,100% { opacity:0; } }
+  .art .a-spin { animation: aSpin 18s linear infinite; }
+  @keyframes aSpin { to { transform: rotate(360deg); } }
+  .art .a-dash { animation: aDash 1.2s linear infinite; }
+  @keyframes aDash { to { stroke-dashoffset: -16; } }
+  .art .a-flash { animation: aFlash 2.4s ease-out infinite; }
+  @keyframes aFlash { 0%,70%,100% { opacity:0; } 76% { opacity:1; } }
+  .art .a-sway { animation: aSway 4s ease-in-out infinite; }
+  @keyframes aSway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  .art .a-float { animation: aFloat 3.6s ease-in-out infinite; }
+  @keyframes aFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  .art .a-bob { animation: aBob 2.8s ease-in-out infinite; }
+  @keyframes aBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .art .a-drop { animation: aDrop 1.8s ease-in infinite; opacity:0; }
+  @keyframes aDrop { 0% { transform: translateY(0); opacity:0; } 15% { opacity:1; } 100% { transform: translateY(60px); opacity:0; } }
+  .art .a-wave { animation: aWave 2.2s ease-in-out infinite; }
+  @keyframes aWave { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+  .art .a-clip { offset-path: path('M98 108 C96 40 224 40 222 108'); offset-rotate: auto; animation: aClip 4s ease-in-out infinite alternate; }
+  @keyframes aClip { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  .art .a-draw { animation: aDraw 4s ease-in-out infinite; }
+  @keyframes aDraw { 0% { stroke-dashoffset: 380; } 60%,100% { stroke-dashoffset: 0; } }
+  .art .a-type { animation: aType 4s ease-out infinite both; }
+  @keyframes aType { 0%,10% { opacity:0; transform: translateX(-8px); } 22%,85% { opacity:1; transform:none; } 100% { opacity:0; } }
+  .art .a-tile { animation: aTile 3.2s ease-in-out infinite; }
+  @keyframes aTile { 0%,100% { opacity:.9; } 50% { opacity:.45; } }
+  .art .a-flick { animation: aFlick .9s steps(2) infinite; }
+  @keyframes aFlick { 50% { opacity:.15; } }
+  .art .a-pulse { animation: aPulse 1.8s ease-in-out infinite; }
+  @keyframes aPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+  .art .a-blink { animation: aBlink 1s steps(2) infinite; }
+  @keyframes aBlink { 50% { opacity:0; } }
+  .art .a-grow { animation: aGrow 3.5s ease-out infinite both; }
+  @keyframes aGrow { 0% { transform: scale(0); opacity:0; } 30%,85% { transform: scale(1); opacity:1; } 100% { opacity:0; } }
+  .art .a-nudge { animation: aNudge 1.4s ease-in-out infinite; }
+  @keyframes aNudge { 50% { transform: translateX(4px); } }
+  .art .a-signal { animation: aSignal 2.1s linear infinite; }
+  @keyframes aSignal { from { stroke-dashoffset: 18; } to { stroke-dashoffset: -300; } }
+  .art .a-node { animation: aNode 2.1s ease-in-out infinite; }
+  @keyframes aNode { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+  .card .thumb .art { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .card:hover .thumb .art { transform: scale(1.05); }
+  @media (prefers-reduced-motion: reduce) { .art * { animation: none !important; } .art .a-drop { opacity:0; } }
   .card .thumb .status { position:absolute; left:16px; top:14px; font-size:10px; letter-spacing:.14em; text-transform:uppercase;
     background:rgba(255,255,255,0.92); color:var(--ink); border-radius:999px; padding:4px 10px; font-weight:600; z-index:1; }
   .card .thumb .status.live::before { content:''; display:inline-block; width:7px; height:7px; border-radius:50%; background:#2f9e5a; margin-right:6px; vertical-align:1px; box-shadow:0 0 0 3px rgba(47,158,90,0.2); }
@@ -238,6 +285,7 @@
     <div class="foot">© 2026 Ameer Tamoor Khan — built in a workshop.</div>
   </main>
 
+<script src="./thumbs.js"></script>
 <script>
   const CAPS = ['Computer Vision','Language Models','Robotics','Electronics','Microcontrollers','Agronomy'];
   const caps = document.getElementById('caps');
@@ -260,56 +308,56 @@
     ['live','Agri-Tech','HalmTDH',
      'Real-time web platform for cereal phenotyping — head detection, leaf analysis and segmentation for wheat, barley, rye and triticale. Demonstrated to breeders at Nordic Seed and featured in Effektivt Landbrug.',
      ['YOLOv11','Flask','Instance segmentation'],
-     [['Open app ↗','https://halmtdh.atkhan.info/'],['Code','https://github.com/AmeerTamoorKhan/HalmTDH']], ['#c98d64','#8a5a34'],'leaf','Live'],
+     [['Open app ↗','https://halmtdh.atkhan.info/'],['Code','https://github.com/AmeerTamoorKhan/HalmTDH']], ['#c98d64','#8a5a34'],'halm','Live'],
     ['live','Phenotyping','IBIS 3D · QuadCam',
      'Raspberry Pi imaging station for the PhenoLab facility. QuadCam panoramas of every plant, automatic pot-ID from a label camera with multi-frame consensus, Drive-synced plant folders and an admin control dashboard.',
      ['Raspberry Pi','Multi-camera','OCR / pot-ID','Flask'],
-     [['Open dashboard ↗','https://ibis3d.atkhan.info/']], ['#3d78d8','#22406f'],'cam','Live'],
+     [['Open dashboard ↗','https://ibis3d.atkhan.info/']], ['#3d78d8','#22406f'],'ibis','Live'],
     ['live','Agri-Tech','Plant Tamagotchi',
      'A plant that looks after itself: an Arduino UNO Q reads temperature, humidity, light, soil and load sensors, and a vision-language model decides when to run the pump, fan and grow light — with mood, care journal and history charts.',
      ['Arduino UNO Q','VLM control','Sensors & actuators'],
-     [['Open dashboard ↗','https://tamagachi.atkhan.info/']], ['#3f9b5b','#256b3c'],'pot','Live'],
+     [['Open dashboard ↗','https://tamagachi.atkhan.info/']], ['#3f9b5b','#256b3c'],'tama','Live'],
     ['hair','Robotics · Simulator','Shear — Robotic Haircut Simulator',
      'Closed-loop robotic haircutting in the browser: a guard-adjusting clipper on a 5/6-DOF arm or ring gantry cuts physically simulated strand hair to a target style, with scalp coverage planning, IK, force-regulated contact, head tracking and speed-and-separation safety.',
      ['Strand physics','Inverse kinematics','Safety control','WebGL'],
-     [['Code & docs','https://github.com/AmeerTamoorKhan/robotic-haircut-simulator']], ['#8a5fb0','#4b2d6e'],'hair','Simulator'],
+     [['Code & docs','https://github.com/AmeerTamoorKhan/robotic-haircut-simulator']], ['#8a5fb0','#4b2d6e'],'shear','Simulator'],
     ['hair','Robotics · Talk','Toward Intelligent Robotic Haircutting',
      'IWMMA 2026 talk: from CNC-style precision automation to vision-language-action models. Self-running visuals for hair physics, toolpaths, head tracking under latency, safety events and robot fleets.',
      ['Interactive slides','IWMMA 2026'],
-     [['View slides ↗','https://ameertamoorkhan.github.io/html-lab/iwmma2026-haircutting/']], ['#b0476a','#6e2440'],'slides','Slides'],
+     [['View slides ↗','https://ameertamoorkhan.github.io/html-lab/iwmma2026-haircutting/']], ['#b0476a','#6e2440'],'iwmma','Slides'],
     ['tools','Vision · Tool','WheatSeg Evaluator',
      'Browser-based evaluator for Danish wheat segmentation: upload predicted masks and get per-image metrics, error maps, overlays and exports against embedded ground truth — fully static, built for student assignments.',
      ['Segmentation metrics','Static web app'],
-     [['Open tool ↗','https://ameertamoorkhan.github.io/WheatSegEvaluator/'],['Code','https://github.com/AmeerTamoorKhan/WheatSegEvaluator']], ['#d2a23a','#8f6a17'],'grid','Interactive'],
+     [['Open tool ↗','https://ameertamoorkhan.github.io/WheatSegEvaluator/'],['Code','https://github.com/AmeerTamoorKhan/WheatSegEvaluator']], ['#d2a23a','#8f6a17'],'wheatseg','Interactive'],
     ['tools','Explainer · Deck','LeafCast — GANs Explained',
      'Animated storytelling deck that explains generative adversarial networks as a counterfeiter versus a detective, building up to LeafCast, my lightweight edge-deployable network for plant growth prediction.',
      ['GANs','Visual storytelling'],
-     [['View deck ↗','https://ameertamoorkhan.github.io/leafcast/'],['Code','https://github.com/AmeerTamoorKhan/leafcast']], ['#4f9a8f','#24564f'],'leaf','Interactive'],
+     [['View deck ↗','https://ameertamoorkhan.github.io/leafcast/'],['Code','https://github.com/AmeerTamoorKhan/leafcast']], ['#4f9a8f','#24564f'],'leafcast','Interactive'],
     ['tools','Teaching · Site','HTMLab',
      'Hands-on site for learning HTML & CSS from scratch: 25 lessons with live editors, instant preview and an open playground.',
      ['25 lessons','Live code editors'],
-     [['Open site ↗','https://ameertamoorkhan.github.io/html-lab/'],['Code','https://github.com/AmeerTamoorKhan/html-lab']], ['#e8963f','#b06a2c'],'code','Interactive'],
+     [['Open site ↗','https://ameertamoorkhan.github.io/html-lab/'],['Code','https://github.com/AmeerTamoorKhan/html-lab']], ['#e8963f','#b06a2c'],'htmlab','Interactive'],
     ['tools','Open Source · R','easyNNR',
      'R package for building, training and evaluating neural networks with minimal code — automatic preprocessing for beginners, full control for researchers.',
      ['R','Keras / TensorFlow'],
-     [['Code','https://github.com/AmeerTamoorKhan/easyNNR']], ['#5b6470','#2b3038'],'code','Package'],
+     [['Code','https://github.com/AmeerTamoorKhan/easyNNR']], ['#5b6470','#2b3038'],'easynnr','Package'],
   ];
   const TALKS = [
     ['Talk · Nov 2026','Toward Intelligent Robotic Haircutting',
      'IWMMA 2026 — 15th International Workshop on Mathematical Models and their Applications. Keys: D deep-dive, O overview, T theme.',
-     ['Robotics','VLA models'], [['Open slides ↗','https://ameertamoorkhan.github.io/html-lab/iwmma2026-haircutting/']], ['#b0476a','#6e2440'],'hair','Slides'],
+     ['Robotics','VLA models'], [['Open slides ↗','https://ameertamoorkhan.github.io/html-lab/iwmma2026-haircutting/']], ['#b0476a','#6e2440'],'iwmma','Slides'],
     ['Workshop · Nov 2026','Neural Networks Crash Course',
      'Hands-on intro to neural networks for Plant & Environmental Science, UCPH. Press P for the pipeline, E to explain a slide, L to switch code between Python and R.',
-     ['Python & R','Hands-on'], [['Open slides ↗','https://ameertamoorkhan.github.io/html-lab/nn-workshop/']], ['#1e3a6b','#0f1f3d'],'slides','Slides'],
+     ['Python & R','Hands-on'], [['Open slides ↗','https://ameertamoorkhan.github.io/html-lab/nn-workshop/']], ['#1e3a6b','#0f1f3d'],'nn','Slides'],
     ['Explainer Deck','LeafCast — GANs Explained',
      'Generator vs discriminator told as a visual story, leading to temporal plant growth prediction.',
-     ['GANs','Plant growth'], [['Open deck ↗','https://ameertamoorkhan.github.io/leafcast/']], ['#4f9a8f','#24564f'],'leaf','Deck'],
+     ['GANs','Plant growth'], [['Open deck ↗','https://ameertamoorkhan.github.io/leafcast/']], ['#4f9a8f','#24564f'],'leafcast','Deck'],
   ];
   const card = ([tag,title,desc,stack,links,cols,icon,status]) => {
     const el=document.createElement('article'); el.className='card';
     el.innerHTML=`<div class="thumb" style="background:linear-gradient(135deg,${cols[0]},${cols[1]})">
         <span class="status${status==='Live'?' live':''}">${status}</span>
-        <span class="mono">${title}</span>${ICONS[icon]||''}</div>
+        ${(window.THUMBS||{})[icon]||ICONS[icon]||''}</div>
       <div class="body"><span class="tag">${tag}</span><h3>${title}</h3><p>${desc}</p>
         <div class="stack">${stack.map(s=>`<span>${s}</span>`).join('')}</div>
         <div class="links">${links.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</div></div>
