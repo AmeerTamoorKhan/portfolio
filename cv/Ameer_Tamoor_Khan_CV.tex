@@ -1,0 +1,475 @@
+\documentclass[10pt, letterpaper]{article}
+
+% =========================
+% Packages
+% =========================
+\usepackage[
+    ignoreheadfoot,
+    top=1.75 cm,
+    bottom=1.75 cm,
+    left=1.75 cm,
+    right=1.75 cm,
+    footskip=0.8 cm
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+
+\hypersetup{
+    pdftitle={Ameer Tamoor Khan - Curriculum Vitae},
+    pdfauthor={Ameer Tamoor Khan},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=blue,
+    linkcolor=black
+}
+
+% =========================
+% Formatting
+% =========================
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.12cm}
+\pagenumbering{gobble}
+
+\titleformat{\section}{\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing{\section}{0pt}{0.28cm}{0.16cm}
+
+\titleformat{\subsection}{\bfseries\normalsize}{}{0pt}{}
+\titlespacing{\subsection}{0pt}{0.16cm}{0.08cm}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0cm}{0cm}
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.25 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+% =========================
+% Document
+% =========================
+\begin{document}
+
+% =========================
+% Header
+% =========================
+\begin{center}
+    {\fontsize{24pt}{24pt}\selectfont \textbf{Ameer Tamoor Khan}}\\[0.22cm]
+    \normalsize
+    \href{mailto:atk@plen.ku.dk}{atk@plen.ku.dk}
+    \,|\,
+    \href{mailto:drop-in@atkhan.info}{drop-in@atkhan.info}
+    \,|\, \href{https://cv.atkhan.info/}{Website}
+    \,|\, \href{https://github.com/AmeerTamoorKhan}{GitHub}
+    \,|\, \href{https://scholar.google.com/citations?user=QWAkVV4AAAAJ}{Google Scholar}
+    \,|\, \href{https://orcid.org/0000-0001-6838-992X}{ORCID}\\[0.08cm]
+    +45-71580801 \,|\, +46-790583223
+\end{center}
+
+\vspace{0.12cm}
+
+% =========================
+% Research Profile
+% =========================
+\section{Research Profile}
+
+I am an Assistant Professor at the University of Copenhagen working at the intersection of \textbf{artificial intelligence, computer vision, plant phenotyping, precision agriculture, robotics, and edge-deployable intelligent systems}. My current research focuses on developing robust and deployable AI pipelines for crop monitoring, plant growth prediction, disease localization, multi-view 3D plant reconstruction, and automated phenotyping workflows.
+
+My work is strongly application-driven: I design machine learning methods that can move from datasets and laboratory validation to real systems used in phenotyping facilities, field experiments, and resource-constrained computing environments. At the University of Copenhagen, my current activities include AI-based plant image analysis, temporal growth modelling, high-throughput 3D construction of plant images using 3--6 camera systems in the PhenoLab facility, and applied work within the \textbf{IBIS project}.
+
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item \textbf{Agricultural AI and Plant Phenotyping:} YOLO-based detection and segmentation of crop heads, leaves, weeds, and disease symptoms; multi-crop phenotyping; temporal plant growth prediction; and anomaly-based plant disease localization.
+    \item \textbf{High-Throughput 3D Plant Reconstruction:} Multi-view RGB image acquisition and 3D construction workflows using 3--6 cameras in the PhenoLab facility at the University of Copenhagen, targeting plant architecture, biomass-related traits, and automated phenotyping.
+    \item \textbf{Edge-Deployable Vision Systems:} Lightweight deep learning models for resource-constrained devices including Raspberry Pi, FPGA, Jetson, and other embedded AI platforms.
+    \item \textbf{Robotics and Intelligent Systems:} Bio-inspired optimization, intelligent control, robotic trajectory planning, autonomous UAV systems, and LLM/VLM-guided automation.
+    \item \textbf{Research Impact:} 55+ publications, 40+ first-author publications, 1,800+ citations, h-index of 24, and supervision of 50 students across AI, computer vision, robotics, and applied machine learning.
+\end{itemize}
+
+% =========================
+% Education
+% =========================
+\section{Education}
+
+\begin{twocolentry}{Hong Kong}
+    \textbf{Ph.D., The Hong Kong Polytechnic University} \\
+    2018--2022 \\
+    Thesis: \textit{Metaheuristic-Based Control Framework for Articulated Robots in Smart Spaces}
+\end{twocolentry}
+
+\vspace{0.08cm}
+
+\begin{twocolentry}{Pakistan}
+    \textbf{B.S. in Electrical Engineering, Pakistan Institute of Engineering and Applied Sciences} \\
+    2013--2017 \\
+    Thesis: \textit{Tremor Detection and Minimization using Non-invasive Techniques} \\
+    GPA: 3.85/4.00
+\end{twocolentry}
+
+% =========================
+% Academic and Research Positions
+% =========================
+\section{Academic and Research Positions}
+
+\begin{twocolentry}{Copenhagen, Denmark}
+    \textbf{Assistant Professor, University of Copenhagen} \\
+    June 2026 -- Present
+\end{twocolentry}
+
+\begin{onecolentry}
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item Working on AI, computer vision, and data-driven phenotyping methods for plant and environmental science, with emphasis on deployable image-analysis workflows for controlled and field-based experiments.
+    \item Contributing to the \textbf{IBIS project}, focusing on automated plant image analysis, high-throughput phenotyping, and data-driven reconstruction of plant structure and growth.
+    \item Developing \textbf{high-throughput 3D construction pipelines} for plant images using \textbf{3--6 synchronized cameras} in the \textbf{PhenoLab facility} at the University of Copenhagen, targeting improved plant architecture analysis, biomass-related trait estimation, and scalable phenotyping workflows.
+    \item Extending lightweight models for plant growth prediction, leaf/head detection, disease localization, and real-time crop monitoring on edge devices.
+\end{itemize}
+\end{onecolentry}
+
+\vspace{0.08cm}
+
+\begin{twocolentry}{Copenhagen, Denmark}
+    \textbf{Postdoctoral Researcher, University of Copenhagen} \\
+    April 2023 -- June 2026
+\end{twocolentry}
+
+\begin{onecolentry}
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item Developed AI and computer vision systems for agricultural phenotyping, including multi-object detection, instance segmentation, temporal tracking, growth prediction, and 3D reconstruction of crop plants.
+    \item Developed \href{https://halmtdh.atkhan.info/}{\textbf{HalmTDH}}, a real-time web platform for image-based analysis of wheat, barley, rye, and triticale, supporting head detection, leaf analysis, segmentation, and field-oriented monitoring workflows. The work was recognized by Danish agricultural media through Effektivt Landbrug.
+    \item Built and curated multi-source datasets for cereal head and leaf analysis, including barley, wheat, rye, and triticale imagery under diverse field and phenotyping conditions.
+    \item Developed \textbf{LeafCast}, a lightweight edge-deployable network for temporal plant growth prediction from image time-series.
+    \item Developed unsupervised and semi-supervised plant disease localization pipelines for annotation-light disease mapping and leaf lesion area estimation.
+\end{itemize}
+\end{onecolentry}
+
+\vspace{0.08cm}
+
+\begin{twocolentry}{Hong Kong}
+    \textbf{Postdoctoral Researcher, The Hong Kong Polytechnic University} \\
+    Nov 2022 -- 2023
+\end{twocolentry}
+
+\begin{onecolentry}
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item Implemented deep learning models on embedded hardware, including FPGA-based YOLOv7 for real-time elderly fall detection.
+    \item Worked on deployment-aware AI development for resource-constrained systems, linking computer vision research with embedded implementation.
+\end{itemize}
+\end{onecolentry}
+
+\vspace{0.08cm}
+
+\begin{twocolentry}{Lund, Sweden}
+    \textbf{Ph.D. Exchange Student, Lund University} \\
+    2021 -- 2022
+\end{twocolentry}
+
+\begin{onecolentry}
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item Developed multi-fidelity optimization workflows using HyperMapper for a KUKA LBR 7-DoF manipulator.
+    \item Designed cost-aware strategies to reduce expensive physical robot trials by combining simulated and real experiments.
+\end{itemize}
+\end{onecolentry}
+
+\vspace{0.08cm}
+
+\begin{twocolentry}{Hong Kong}
+    \textbf{Research Assistant, The Hong Kong Polytechnic University} \\
+    2017 -- 2018
+\end{twocolentry}
+
+\begin{onecolentry}
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item Built and tested soft robotic grippers based on pneumatic actuation and joystick-controlled setups.
+    \item Implemented vision-based autonomous control pipelines for soft manipulation, including object detection, tracking, and grasp monitoring.
+    \item Developed kinematic and behavioral models for compliant robotic systems.
+\end{itemize}
+\end{onecolentry}
+
+% =========================
+% Technical Skills
+% =========================
+\section{Technical Skills}
+
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item \textbf{Deep Learning Frameworks:} PyTorch, TensorFlow, YOLO frameworks, custom model design, training, evaluation, and deployment.
+    \item \textbf{Agricultural Computer Vision:} Crop head detection, leaf extraction, instance segmentation, weed detection, plant disease localization, temporal growth prediction, multi-view imaging, 3D reconstruction, and high-throughput phenotyping.
+    \item \textbf{Programming:} Python, C++, embedded systems, FPGA, Arduino, Raspberry Pi, Linux-based AI deployment.
+    \item \textbf{Robotics and Optimization:} Bio-inspired optimization, trajectory optimization, model-free control, UAV systems, mobile robotics, soft robotics, and intelligent automation.
+    \item \textbf{Deployment and MLOps:} Real-time web deployment, edge inference, reproducible ML workflows, data pipelines, and large-scale agricultural dataset processing.
+\end{itemize}
+
+% =========================
+% Selected Research Contributions
+% =========================
+\section{Selected Research Contributions}
+
+\subsection{Agricultural AI and Plant Phenotyping}
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item Developed \textbf{LEAF-Net}, a unified YOLO-based framework for multi-crop leaf extraction and analysis across wheat, barley, rye, and triticale, recognized with a Highly Cited Paper Certificate and Editor's Choice recognition.
+    \item Developed crop head detection and counting workflows for barley, wheat, rye, and triticale, including UAV-based barley head detection using YOLOv10.
+    \item Developed AI pipelines for plant disease detection on edge computing devices and unsupervised anomaly detection for plant disease localization.
+    \item Developed weed detection workflows using YOLOv8 for cotton cultivation and broader precision agriculture tasks.
+\end{itemize}
+
+\subsection{Temporal Plant Growth Prediction and 3D Plant Reconstruction}
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item Developed \textbf{LeafCast}, a lightweight edge-deployable network for temporal plant growth prediction from image sequences.
+    \item Developing multi-view RGB-based \textbf{3D plant construction} pipelines using 3--6 cameras in the PhenoLab facility at the University of Copenhagen.
+    \item Targeting automated extraction of plant architectural traits, biomass-related indicators, and growth dynamics from controlled-environment imaging data.
+\end{itemize}
+
+\subsection{Robotics, Automation, and Intelligent Control}
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item Developed bio-inspired optimization and control methods for articulated robots, biped robots, mobile robots, and soft manipulation systems.
+    \item Developed and contributed to robotics papers on haircutting automation, trajectory planning, robotic drawing, pose measurement, and LLM-guided autonomous UAV delivery.
+    \item Integrated large language models and retrieval-augmented reasoning into robotic planning and autonomous task execution workflows.
+\end{itemize}
+
+% =========================
+% Academic Track Record
+% =========================
+\section{Academic Track Record and Research Impact}
+
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item \textbf{Publications:} 55+ publications, including 40+ first-author publications.
+    \item \textbf{Citations:} 1,800+ citations on Google Scholar (December 2026).
+    \item \textbf{Indices:} h-index = 24, i10-index = 31.
+    \item \textbf{Recognition:} Highly Cited Paper Certificate and Editor's Choice recognition for \textit{LEAF-Net: A Unified Framework for Leaf Extraction and Analysis in Multi-Crop Phenotyping Using YOLOv11}.
+    \item \textbf{Recognition:} Two publications ranked among the top 1\% most cited papers worldwide according to Web of Science records in earlier reporting.
+    \item \textbf{Recognition:} Hot Paper Award from \textit{Science China Information Sciences} for \textit{Human guided cooperative robotic agents in smart home using beetle antennae search}.
+    \item \textbf{Peer Review:} 205 verified peer reviews documented on Web of Science Publons.
+\end{itemize}
+
+% =========================
+% Teaching and Supervision
+% =========================
+\section{Teaching, Supervision, and Academic Leadership}
+
+\subsection{Teaching Experience}
+
+\begin{twocolentry}{2024--Present}
+    \textbf{Lecturer and Examiner, University of Copenhagen} \\
+    Course: \textit{Data Processing in Environmental Science and Agriculture}
+\end{twocolentry}
+
+\begin{onecolentry}
+Delivered research-based lectures on machine learning applications in plant and environmental science, designed assignments grounded in current methods, assessed student projects, and served as course examiner.
+\end{onecolentry}
+
+\vspace{0.08cm}
+
+\begin{twocolentry}{2018--2022}
+    \textbf{Teaching Assistant, The Hong Kong Polytechnic University}
+\end{twocolentry}
+
+\begin{onecolentry}
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item Creative Digital Media Design.
+    \item Programming Fundamentals.
+    \item Computational Thinking and Problem Solving.
+    \item System Programming.
+\end{itemize}
+\end{onecolentry}
+
+\subsection{Student Supervision}
+
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item Currently supervising \textbf{25 Bachelor's students} from IIT Kharagpur on LLM and VLM topics across diverse application domains.
+    \item Supervised \textbf{20 Bachelor's students} from IIT Kharagpur on sustainable optimization using spiking neural networks.
+    \item Supervised \textbf{5 Bachelor's students} from IIT Kharagpur on bio-inspired Beetle Antennae Search for portfolio optimization, image analysis, and related optimization problems.
+    \item Supervision covers literature review, problem formulation, methodology development, implementation, comparative evaluation, and academic writing.
+    \item Student-supervised topics include optimal sensor placement, spiking neural network-based portfolio optimization, truss design, plant disease mapping, image enhancement, audio classification robustness, and BAS/PSO-based image transformation optimization.
+\end{itemize}
+
+\subsection{Webinars, Seminars, and Workshops}
+
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item ``Toward Intelligent Robotic Haircutting: From Precision Automation to Vision-Language-Action Models'' -- IWMMA 2026, 15th International Workshop on Mathematical Models and their Applications, Krasnoyarsk, 2026. \href{https://ameertamoorkhan.github.io/html-lab/iwmma2026-haircutting/}{Slides}.
+    \item ``Neural Networks Crash Course'' -- Hands-on workshop, PLEN, University of Copenhagen, 2026. \href{https://ameertamoorkhan.github.io/html-lab/nn-workshop/}{Slides}.
+    \item ``Basic Introduction to Machine Learning'' -- PLEN, University of Copenhagen, 2025.
+    \item Unsupervised Anomaly Detection in Plant Disease Localization -- Lunch Box Seminar, PLEN, University of Copenhagen, 2024.
+    \item SMART-AG: Semi-Supervised Model Assistance and Refinement Technique for Efficient Agricultural Monitoring on Edge Devices, 2024.
+    \item HalmTDH: Leaf and Head Count Using Computer Vision -- Lunch Box Seminar, PLEN, University of Copenhagen, 2023.
+    \item ``Prompt Engineering: Unleashing the Power of Language Models in Real-World Applications'' -- University of Oulu, 2024.
+    \item ``Introduction to Machine Learning using Python'' -- IEEE PIEAS Student Branch, 2018.
+\end{itemize}
+
+% =========================
+% Collaboration and Service
+% =========================
+\section{Collaboration, Service, and Organisational Contribution}
+
+\subsection{Industry and External Collaboration}
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item \textbf{HalmTDH:} Demonstrated the HalmTDH platform at HTDH AP1 Workshop 2025, Nordic Seed, Odder, Denmark, to plant breeders and agronomists.
+    \item \textbf{Pakistan Railways Collaboration:} Led development of a computer vision-based predictive maintenance system for rail infrastructure wear detection.
+    \item \textbf{University of Oulu Collaboration:} Collaborating on LLM-guided autonomous UAV systems, robotic automation, and VLM-based task planning.
+\end{itemize}
+
+\subsection{Conference and Workshop Organization}
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item Technical Program Co-Chair, \textit{The 1st International Workshop on AI and IoT-Enabled Technologies for Medical Education, Assessment, and Personalized Learning in the Digital Age}, ICWL-SETE 2025, Hong Kong.
+    \item Technical Program Co-Chair, \textit{The 1st International Conference on Innovating Smart Health with AIoT}, Hong Kong, 2025.
+    \item Technical Program Co-Chair, \textit{The 1st International Conference on AIoT Applications in Smart Construction}, Hong Kong, 2026.
+    \item Workshop Chair, \textit{ICCSP 2025}, Session on Large Language Models for Robotics.
+    \item Workshop Chair, \textit{The 9th EAI International Conference on Robotic Sensor Networks}, Copenhagen, 2025.
+    \item Session Organizer, \textit{22nd International Conference on Networking, Sensing, and Control}, Oulu, Finland, 2025.
+\end{itemize}
+
+\subsection{Editorial Roles and Special Issues}
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item Assistant Editor, \textit{EAI Endorsed Transactions on AI and Robotics}.
+    \item Editorial Board Member, \textit{International Journal of Robotics and Control Systems}.
+    \item Editorial Board Member, \textit{Universal Journal of Computer Sciences and Communications}.
+    \item Guest Editor for special issues on edge AI, bio-inspired optimization, intelligent control, robotic systems, AIoT, and neural network applications.
+\end{itemize}
+
+% =========================
+% Funding
+% =========================
+\section{External Funding and Grant Activities}
+
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item \textbf{6GESS and DigiHealth Visitor Program 2025:} Collaboration with University of Oulu on bio-inspired algorithms for robotics and LLM-driven systems.
+    \item \textbf{PolyU Micro 2019:} USD 50,000 awarded for Stewart-platform-based relaxing chair development.
+    \item Contributing to proposal development and interdisciplinary grant activities in agricultural AI, plant phenotyping, edge intelligence, digital twins, robotics, and LLM/VLM-guided automation.
+\end{itemize}
+
+% =========================
+% Publications
+% =========================
+\section{Publications Record}
+
+\subsection{In Preparation}
+
+\begin{enumerate}[leftmargin=18pt, itemsep=3pt, topsep=3pt]
+    \item \textbf{A.T. Khan}, et al. \textit{SMART-AG: Semi-Supervised Model Assistance and Refinement Technique for Agriculture}. Under writing/submission.
+    \item \textbf{A.T. Khan}, et al. \textit{Vision-Language-Action Models for Intelligent Haircutting Robots: A Position Paper on Architectures, Evaluation, and Future Directions}. Under writing.
+\end{enumerate}
+
+\subsection{2026}
+\begin{enumerate}[leftmargin=18pt, itemsep=3pt, topsep=3pt]
+    \item \textbf{A.T. Khan}, V. Guzniczak, S.M. Jensen. \textit{LeafCast: A Lightweight Edge-Deployable Network for Temporal Plant Growth Prediction}. \textbf{IEEE Transactions on AgriFood Electronics}, 2026.
+    \item Z. Huang, \textbf{A.T. Khan}, S. Li. \textit{Haircutting robots: a mobile robotics perspective}. \textbf{International Journal of Systems Science}, 1--20, 2026.
+    \item \textbf{A.T. Khan}, X. Cao, S. Li, C. Yi, A.J. Moshayedi. \textit{BeetleBrush: A Bio-Inspired and LLM-RAG-Augmented Framework for Trajectory Planning in Robotic Drawing Tasks}. \textbf{Expert Systems with Applications}, 132474, 2026.
+    \item \textbf{A.T. Khan}, A. Jahanzaib, A.R. Khan, M. Ramzan, S. Li. \textit{Intelligent Predictive Maintenance in Urban Rail Systems: Computer Vision Approaches for Enhanced Wear Detection}. \textbf{Transportation Research Record}, 2680(2), 626--638, 2026.
+    \item S. Li, \textbf{A.T. Khan}. \textit{CNC-Inspired Robotic Hair Cutting: A Comprehensive Survey on Precision Personal Care Automation}. \textbf{Scilight Press}, 2026.
+    \item \textbf{A.T. Khan}, S. Li. \textit{CNC-Inspired Robotic Hair Cutting: A Comprehensive Survey on Precision Personal Care Automation}. \textbf{Journal of Artificial Intelligence for Automation}, 1(1), 1--14, 2026.
+    \item \textbf{A.T. Khan}, S. Li. \textit{Robotic Haircutting Systems: A Survey of Methods, Challenges, and Hair Modeling Insights}. \textbf{IEEE Journal of Selected Areas in Sensors}, 2026.
+    \item \textbf{A.T. Khan}, A. Khan, X. Cao, P.P. Ray, S. Li, A.M. Mohammed. \textit{LLMQDelivery: An LLM-Guided Autonomous Quadcopter Delivery System for Minimizing Human Contact in Quarantine Zone Logistics}. \textbf{2026 6th IEEE International Conference on Cybernetics (CYBCONF)}, 73--78, 2026.
+    \item \textbf{A.T. Khan}, S. Azim, S.M. Jensen. \textit{Barley head detection using UAV imagery and YOLOv10}. \textbf{Precision Agriculture}, 27(6), 163, 2026.
+    \item S. Barve, \textbf{A.T. Khan}, S. Li. \textit{Optimal sensor placement using spiking neural networks}. \textbf{Neurocomputing}, 135518, 2026.
+    \item X. Cao, X. Shen, P. Li, Z. Zhang, \textbf{A.T. Khan}, H.M. Zangana, M.A. Mirza, et al. \textit{Supply Chain Competitive Balancing Using Finite-Time Zeroing Neural Networks: A Dynamic System Perspective}. \textbf{IET Control Theory \& Applications}, 20(1), e70190, 2026.
+\end{enumerate}
+
+\subsection{2025}
+\begin{enumerate}[leftmargin=18pt, itemsep=3pt, topsep=3pt]
+    \item Z. Huang, Z. Chen, \textbf{A.T. Khan}, Y. Gan, F. Hu, J. R\"oning, S. Li. \textit{A Hybrid 6-DoF Pose Measurement System Using String Potentiometer and Dual IMUs}. \textbf{2025 IEEE International Workshop on Metrology for Sustainability}, 2025.
+    \item \textbf{A.T. Khan}, S. Li, X. Cao. \textit{Bridging finance and AI: a comprehensive survey of large language models in financial system}. \textbf{Digital Finance}, 7(4), 679--701, 2025.
+    \item \textbf{A.T. Khan}, M. Ramzan, A.M. Mohammed, X. Cao, S. Li. \textit{SAUNet: A Bio-inspired Spiking Attention U-Net for Energy-Efficient Semantic Segmentation with Applications to IoT-Enabled Assessment Systems}. \textbf{International Symposium on Emerging Technologies for Education}, 313--324, 2025.
+    \item A. Mohan, \textbf{A.T. Khan}, S. Li, X. Cao, Z. Li. \textit{Spiking Neural Network for Cross-Market Portfolio Optimization in Financial Markets: A Neuromorphic Computing Approach}. \textbf{arXiv preprint arXiv:2510.15921}, 2025.
+    \item X. Cao, P. Li, Y. Wang, C. Hua, \textbf{A.T. Khan}. \textit{Zeroing Neural Network for Real-Time Operational Research and Computational Intelligence: An Ordinary Differential Equation Based Approach}. \textbf{Computational Intelligence}, 41(4), e70099, 2025.
+    \item \textbf{A.T. Khan}, S.M. Jensen, F. Ahmad. \textit{Unsupervised Anomaly Detection in Plant Disease Localization}. 2025.
+    \item \textbf{A.T. Khan}, S.M. Jensen, F. Ahmad. \textit{Attention U-Net for Unsupervised Anomaly Detection in Plant Disease Localization}. 2025.
+    \item \textbf{A.T. Khan}, S.M. Jensen, N. Khan. \textit{Advancing Food Security through Precision Agriculture: YOLOv8's Role in Efficient Pest Detection and Management}. \textbf{EAI Endorsed Transactions on AI and Robotics}, 1(5), 2025.
+    \item \textbf{A.T. Khan}, S.M. Jensen, A.R. Khan. \textit{Advancing precision agriculture: A comparative analysis of YOLOv8 for multi-class weed detection in cotton cultivation}. \textbf{Artificial Intelligence in Agriculture}, 15(2), 182--191, 2025.
+    \item A. Dwivedi, \textbf{A.T. Khan}, S. Li. \textit{Comparative Analysis of BAS and PSO in Image Transformation Optimization}. \textbf{European Alliance for Innovation}, 2025.
+    \item X. Cao, J. Lou, B. Liao, C. Peng, X. Pu, \textbf{A.T. Khan}, D.T. Pham, S. Li. \textit{Decomposition based neural dynamics for portfolio management with tradeoffs of risks and profits under transaction costs}. \textbf{Neural Networks}, 184, 107090, 2025.
+    \item Z. Chen, S. Li, \textbf{A.T. Khan}, S. Mirjalili. \textit{Competition of tribes and cooperation of members algorithm: An evolutionary computation approach for model free optimization}. \textbf{Expert Systems with Applications}, 265, 125908, 2025.
+    \item \textbf{A.T. Khan}, Y. Wang, T. Wang, C. Hua. \textit{Neural Dynamics for Computing and Automation: A Survey}. \textbf{IEEE Access}, 13, 27214--27227, 2025.
+    \item X. Cao, P. Li, \textbf{A.T. Khan}. \textit{A Novel Zeroing Neural Network for the Effective Solution of Supply Chain Inventory Balance Problems}. \textbf{Computation}, 13(2), 32, 2025.
+    \item \textbf{A.T. Khan}, S.M. Jensen. \textit{LEAF-Net: A Unified Framework for Leaf Extraction and Analysis in Multi-Crop Phenotyping Using YOLOv11}. \textbf{Agriculture}, 15(2), 196, 2025.
+\end{enumerate}
+
+\subsection{2024}
+\begin{enumerate}[leftmargin=18pt, itemsep=3pt, topsep=3pt]
+    \item \textbf{A.T. Khan}, S. Li, D.T. Pham, X. Cao. \textit{Beetle antennae search reimagined: leveraging ChatGPT's AI to forge new frontiers in optimization algorithms}. \textbf{Cogent Engineering}, 11(1), 2432548, 2024.
+    \item L.C. Johannsen, \textbf{A.T. Khan}, S.M. Jensen, J. Kruppa-Scheetz. \textit{Innovative leaf disease mapping: Unsupervised anomaly detection for precise area estimation}. \textbf{Research Square}, 2024.
+    \item X. Cao, S. Li, V. Katsikis, \textbf{A.T. Khan}, H. He, Z. Liu, L. Zhang, C. Peng. \textit{Empowering financial futures: Large language models in the modern financial landscape}. \textbf{European Alliance for Innovation}, 2024.
+    \item H. Nawaz, K.S. Ahmad, I. Aslam, A. Mahmood, A. Mehmood, \textbf{A.T. Khan}, et al. \textit{Modulations in physiological and biochemical attributes of Citrus limon by selenium nanoparticles under salinity stress}. \textbf{Biocatalysis and Agricultural Biotechnology}, 62, 103438, 2024.
+\end{enumerate}
+
+\subsection{2023}
+\begin{enumerate}[leftmargin=18pt, itemsep=3pt, topsep=3pt]
+    \item Z. Yi, X. Cao, X. Pu, Y. Wu, Z. Chen, \textbf{A.T. Khan}, A. Francis, S. Li. \textit{Fraud detection in capital markets: A novel machine learning approach}. \textbf{Expert Systems with Applications}, 231, 120760, 2023.
+    \item \textbf{A.T. Khan}, X. Cao, S. Li. \textit{Using quadratic interpolated beetle antennae search for higher dimensional portfolio selection under cardinality constraints}. \textbf{Computational Economics}, 62(4), 1413--1435, 2023.
+    \item \textbf{A.T. Khan}, S.M. Jensen, A.R. Khan, S. Li. \textit{Plant disease detection model for edge computing devices}. \textbf{Frontiers in Plant Science}, 14, 1308528, 2023.
+    \item \textbf{A.T. Khan}, S. Li, Y. Zhang, P.S. Stanimirovic. \textit{Eagle perching optimizer for the online solution of constrained optimization}. \textbf{Memories -- Materials, Devices, Circuits and Systems}, 4, 100021, 2023.
+\end{enumerate}
+
+\subsection{2022}
+\begin{enumerate}[leftmargin=18pt, itemsep=3pt, topsep=3pt]
+    \item \textbf{A.T. Khan}, S. Li, X. Cao. \textit{Human guided cooperative robotic agents in smart home using beetle antennae search}. \textbf{Science China Information Sciences}, 65(2), 122204, 2022.
+    \item \textbf{A.T. Khan}, X. Cao, S. Li, V.N. Katsikis, I. Brajevic, P.S. Stanimirovic. \textit{Fraud detection in publicly traded US firms using Beetle Antennae Search: A machine learning approach}. \textbf{Expert Systems with Applications}, 191, 116148, 2022.
+    \item \textbf{A.T. Khan}, S. Li, X. Zhou. \textit{Trajectory optimization of 5 link biped robot using beetle antennae search}. \textbf{IEEE Transactions on Circuits and Systems II: Express Briefs}, 68(10), 3276--3280, 2022.
+    \item \textbf{A.T. Khan}, X. Cao, Z. Li, S. Li. \textit{Enhanced beetle antennae search with zeroing neural network for online solution of constrained optimization}. \textbf{Neurocomputing}, 447, 294--306, 2022.
+    \item \textbf{A.T. Khan}, S. Li, Z. Li. \textit{Obstacle avoidance and model free tracking control for home automation using bio inspired approach}. \textbf{Advanced Control for Applications}, 4(1), e63, 2022.
+    \item \textbf{A.T. Khan}, X. Cao, I. Brajevic, P.S. Stanimirovic, V.N. Katsikis, S. Li. \textit{Non linear activated beetle antennae search: A novel technique for non convex tax aware portfolio optimization problem}. \textbf{Expert Systems with Applications}, 197, 116631, 2022.
+    \item \textbf{A.T. Khan}, X. Cao, Z. Li, S. Li. \textit{Evolutionary computation based real time robot arm path planning using beetle antennae search}. \textbf{EAI Endorsed Transactions on AI and Robotics}, 2022.
+    \item \textbf{A.T. Khan}, X. Cao, S. Li. \textit{Dual beetle antennae search system for optimal planning and robust control of 5 link biped robots}. \textbf{Journal of Computational Science}, 60, 101556, 2022.
+    \item \textbf{A.T. Khan}, X. Cao, B. Liao, A. Francis. \textit{Bio inspired machine learning for distributed confidential multi portfolio selection problem}. \textbf{Biomimetics}, 7(3), 124, 2022.
+    \item \textbf{A.T. Khan}, S. Li. \textit{Smart surgical control under RCM constraint using bio inspired network}. \textbf{Neurocomputing}, 470, 121--129, 2022.
+    \item I. Brajevi\'c, P.S. Stanimirovi\'c, S. Li, X. Cao, \textbf{A.T. Khan}, L.A. Kazakovtsev. \textit{Hybrid sine cosine algorithm for solving engineering optimization problems}. \textbf{Mathematics}, 10(23), 4555, 2022.
+    \item M.U. Ijaz, \textbf{A.T. Khan}, S. Li. \textit{Bio inspired BAS: Run time path planning and the control of differential mobile robot}. \textbf{EAI Endorsed Transactions on AI and Robotics}, 2022.
+\end{enumerate}
+
+\subsection{2021 and Earlier}
+\begin{enumerate}[leftmargin=18pt, itemsep=3pt, topsep=3pt]
+    \item \textbf{A.T. Khan}, S. Li, X. Cao. \textit{Control framework for cooperative robots in smart home using bio-inspired neural network}. \textbf{Measurement}, 167, 108253, 2021.
+    \item \textbf{A.T. Khan}, X. Cao, S. Li, B. Hu, V.N. Katsikis. \textit{Quantum beetle antennae search: A novel technique for the constrained portfolio optimization problem}. \textbf{Science China Information Sciences}, 64(5), 152204, 2021.
+    \item A.R. Khan, \textbf{A.T. Khan}, M. Salik, S. Bakhsh. \textit{An optimally configured HP-GRU model using Hyperband for the control of wall following robot}. \textbf{International Journal of Robotics and Control Systems}, 1(1), 66--74, 2021.
+    \item A.R. Khan, S. Li, S. Bakhsh, \textbf{A.T. Khan}, J. Zaib. \textit{Optimally configured gated recurrent unit using Hyperband for the long-term forecasting of photovoltaic plant}. \textbf{Renewable Energy Focus}, 39, 49--58, 2021.
+    \item \textbf{A.T. Khan}, S. Li, S. Kadry, Y. Nam. \textit{Control framework for trajectory planning of soft manipulator using optimized RRT algorithm}. \textbf{IEEE Access}, 8, 171730--171743, 2020.
+    \item \textbf{A.T. Khan}, S. Li, D. Chen, Y. Li. \textit{Open-source projects for autonomous robotics and systems: A survey}. \textbf{Filomat}, 34(15), 4953--4966, 2020.
+    \item M.U. Rafique, A.M. Mohammed, S. Li, \textbf{A.T. Khan}, S. Kadry. \textit{Integrating open-source tools for embedded software teaching: A case study}. \textbf{Advances in Engineering Education}, 2019.
+    \item \textbf{A.T. Khan}, X. Cao, S. Li, Z. Milosevic. \textit{Blockchain technology with applications to distributed control and cooperative robotics: A survey}. \textbf{International Journal of Robotics and Control}, 2(1), 36--48, 2019.
+    \item \textbf{A.T. Khan}, X. Cao, S. Li. \textit{A survey on blockchain technology and its potential applications in distributed control and cooperative robots}. \textbf{arXiv preprint arXiv:1812.05452}, 2018.
+    \item S.L. Senior, P.S. Stanimirovic, Y. Zhang, \textbf{A.T. Khan}. \textit{Model-free optimization using eagle perching optimizer}. \textbf{arXiv preprint arXiv:1807.02754}, 2018.
+\end{enumerate}
+
+\subsection{Publication Links}
+
+Complete publication list and profiles are available at: \\
+\href{https://scholar.google.com/citations?user=QWAkVV4AAAAJ}{Google Scholar}
+\,|\, \href{https://orcid.org/0000-0001-6838-992X}{ORCID}
+\,|\, \href{https://www.scopus.com/authid/detail.uri?authorId=57218327607}{Scopus}
+\,|\, \href{https://github.com/AmeerTamoorKhan}{GitHub}
+
+% =========================
+% Professional Development
+% =========================
+\section{Professional Development}
+
+\begin{itemize}[leftmargin=14pt, itemsep=2pt, topsep=3pt]
+    \item \textbf{Introduction to University Pedagogy}, University of Copenhagen, 2024.
+    \item \textbf{Be An Effective Teaching Assistant}, The Hong Kong Polytechnic University, 2018.
+\end{itemize}
+
+% =========================
+% References
+% =========================
+\section{References}
+
+Available upon request.
+
+\end{document}
