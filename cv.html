@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV — Ameer Tamoor Khan</title>
+<meta name="description" content="Interactive curriculum vitae of Ameer Tamoor Khan, Assistant Professor, University of Copenhagen — AI, computer vision, plant phenotyping and robotics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3ead9; --paper2:#efe4ce; --ink:#2b2721; --navy:#1e3a6b; --accent:#b06a2c; --accent2:#e8963f; --muted:#7d705d; --line:rgba(43,39,33,0.12); --card:#fffdf8; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:84px; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:'Space Grotesk',sans-serif; line-height:1.55; }
+  a { color:var(--accent); } a:hover { color:var(--ink); }
+  button { font:inherit; }
+
+  /* top bar */
+  .bar { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:14px clamp(16px,4vw,48px); background:rgba(243,234,217,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  .bar .back { font-family:'Montserrat',sans-serif; font-weight:900; font-size:18px; color:var(--ink); text-decoration:none; }
+  .bar .back span { font-family:'Space Grotesk',sans-serif; font-weight:500; font-size:13px; opacity:.6; margin-left:8px; }
+  .bar .actions { display:flex; gap:10px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:9px 18px; font-size:14px; font-weight:600;
+    text-decoration:none; cursor:pointer; border:1.5px solid var(--ink); background:transparent; color:var(--ink); transition:background .2s,color .2s; }
+  .btn:hover { background:var(--ink); color:var(--paper); }
+  .btn.solid { background:var(--navy); border-color:var(--navy); color:#fff; }
+  .btn.solid:hover { background:var(--ink); border-color:var(--ink); }
+  .btn svg { width:16px; height:16px; }
+
+  /* hero */
+  .hero { padding:clamp(40px,7vw,90px) clamp(16px,6vw,90px) clamp(28px,4vw,48px); }
+  .eyebrow { font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin:0 0 12px; font-weight:600; }
+  .hero h1 { font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(38px,6.4vw,84px); line-height:.95; letter-spacing:-.02em; margin:0; }
+  .hero .role { font-size:clamp(17px,2vw,24px); margin:18px 0 0; max-width:46ch; }
+  .hero .role strong { color:var(--accent); font-weight:600; }
+  .contacts { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+  .contacts a, .contacts span { font-size:13px; padding:6px 12px; border-radius:999px; background:var(--card); border:1px solid var(--line); color:var(--ink); text-decoration:none; }
+  .contacts a:hover { border-color:var(--accent); color:var(--accent); }
+  .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin-top:clamp(28px,4vw,44px); }
+  .metric { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px 18px; }
+  .metric b { display:block; font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(26px,3vw,38px); line-height:1; }
+  .metric span { font-size:12px; color:var(--muted); letter-spacing:.04em; }
+  .metric:nth-child(1) b, .metric:nth-child(3) b { color:var(--accent); }
+
+  /* layout */
+  .wrap { display:grid; grid-template-columns:200px minmax(0,1fr); gap:clamp(24px,4vw,56px); padding:0 clamp(16px,6vw,90px) 80px; }
+  .toc { position:sticky; top:84px; align-self:start; display:flex; flex-direction:column; gap:2px; font-size:14px; }
+  .toc a { color:var(--muted); text-decoration:none; padding:7px 12px; border-left:2px solid var(--line); transition:color .2s,border-color .2s; }
+  .toc a:hover { color:var(--ink); }
+  .toc a.active { color:var(--ink); border-left-color:var(--accent); font-weight:600; }
+  main { min-width:0; }
+  section { padding:clamp(28px,4vw,44px) 0; border-top:1px solid var(--line); }
+  section:first-child { border-top:0; padding-top:0; }
+  h2 { font-family:'Montserrat',sans-serif; font-weight:800; font-size:clamp(24px,3vw,36px); margin:0 0 18px; letter-spacing:-.01em; }
+  h3 { font-family:'Montserrat',sans-serif; font-weight:700; font-size:17px; margin:0; }
+  p { margin:0 0 12px; }
+  .muted { color:var(--muted); }
+
+  .themes { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:18px; }
+  .theme { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; }
+  .theme h3 { font-size:15px; margin-bottom:6px; }
+  .theme p { font-size:14px; color:var(--muted); margin:0; }
+
+  /* timeline */
+  .timeline { position:relative; margin-left:8px; }
+  .timeline::before { content:''; position:absolute; left:0; top:6px; bottom:6px; width:2px; background:var(--line); }
+  .tl { position:relative; padding:0 0 18px 28px; }
+  .tl::before { content:''; position:absolute; left:-6px; top:7px; width:14px; height:14px; border-radius:50%; background:var(--paper); border:3px solid var(--accent); }
+  .tl.edu::before { border-color:var(--navy); }
+  .tl-head { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline; cursor:pointer; user-select:none; }
+  .tl-head .when { font-family:'Space Mono',monospace; font-size:12px; color:var(--muted); white-space:nowrap; }
+  .tl-head h3 .chev { display:inline-block; margin-left:6px; transition:transform .25s; color:var(--accent); font-size:12px; }
+  .tl.open .chev { transform:rotate(90deg); }
+  .tl .org { font-size:14px; color:var(--muted); }
+  .tl .more { display:grid; grid-template-rows:0fr; transition:grid-template-rows .3s ease; }
+  .tl.open .more { grid-template-rows:1fr; }
+  .tl .more > div { overflow:hidden; }
+  .tl ul { margin:10px 0 0; padding-left:18px; font-size:14.5px; }
+  .tl li { margin-bottom:5px; }
+  .filters-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+
+  /* chips */
+  .chip { border:1px solid var(--line); background:var(--card); border-radius:999px; padding:6px 13px; font-size:13px; cursor:pointer; color:var(--ink); transition:all .2s; }
+  .chip:hover { border-color:var(--accent); }
+  .chip.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .chip .n { opacity:.55; margin-left:4px; font-size:11px; }
+  .skills { display:grid; gap:14px; }
+  .skill-row { display:grid; grid-template-columns:200px 1fr; gap:14px; align-items:start; }
+  .skill-row h3 { font-size:14px; padding-top:5px; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; }
+  .tag { font-size:12.5px; padding:4px 10px; border-radius:8px; background:var(--paper2); border:1px solid var(--line); }
+
+  .list { margin:0; padding-left:18px; } .list li { margin-bottom:7px; }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:clamp(18px,3vw,36px); }
+  .cols h3 { margin-bottom:10px; font-size:15px; }
+
+  /* supervision bars */
+  .bars { display:grid; gap:10px; margin:6px 0 18px; }
+  .brow { display:grid; grid-template-columns:minmax(0,1fr) 46px; gap:10px; align-items:center; font-size:14px; }
+  .brow .lbl { margin-bottom:4px; }
+  .brow .track { height:10px; background:rgba(43,39,33,0.08); border-radius:999px; overflow:hidden; }
+  .brow .fill { height:100%; width:0; background:linear-gradient(90deg,var(--accent2),var(--accent)); border-radius:999px; transition:width 1.1s cubic-bezier(.2,.8,.2,1); }
+  .brow b { font-family:'Montserrat',sans-serif; text-align:right; }
+
+  /* publications */
+  .pub-tools { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; }
+  .search { flex:1 1 260px; display:flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:8px 14px; }
+  .search input { border:0; outline:0; background:transparent; font:inherit; font-size:14px; width:100%; color:var(--ink); }
+  .search:focus-within { border-color:var(--accent); }
+  .toggle { display:inline-flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; user-select:none; }
+  .toggle input { accent-color:var(--accent); width:16px; height:16px; }
+  .yearchart { display:flex; align-items:flex-end; gap:6px; height:110px; margin:16px 0 6px; padding-bottom:22px; position:relative; }
+  .ybar { flex:1; position:relative; height:100%; display:flex; align-items:flex-end; cursor:pointer; background:none; border:0; padding:0; }
+  .ybar i { display:block; width:100%; border-radius:6px 6px 2px 2px; background:rgba(176,106,44,0.35); transition:background .2s,height .5s; }
+  .ybar:hover i, .ybar.on i { background:var(--accent); }
+  .ybar em { position:absolute; bottom:-20px; left:0; right:0; text-align:center; font-style:normal; font-size:11px; font-family:'Space Mono',monospace; color:var(--muted); }
+  .ybar s { position:absolute; left:0; right:0; text-align:center; text-decoration:none; font-size:11px; font-weight:600; color:var(--ink); }
+  .topicchips { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 16px; }
+  .count { font-size:13px; color:var(--muted); margin:0 0 10px; }
+  .pubs { list-style:none; margin:0; padding:0; }
+  .pub { display:grid; grid-template-columns:56px 1fr; gap:14px; padding:14px 0; border-top:1px solid var(--line); }
+  .pub .yr { font-family:'Space Mono',monospace; font-size:13px; color:var(--muted); padding-top:2px; }
+  .pub .t { font-weight:600; font-size:15.5px; line-height:1.35; }
+  .pub .t a { color:var(--ink); text-decoration:none; } .pub .t a:hover { color:var(--accent); }
+  .pub .a { font-size:13.5px; color:var(--muted); margin-top:3px; }
+  .pub .a b { color:var(--ink); font-weight:600; }
+  .pub .v { font-size:13.5px; margin-top:2px; } .pub .v i { color:var(--navy); font-style:italic; }
+  .pub .badges { display:flex; gap:6px; flex-wrap:wrap; margin-top:7px; }
+  .pub .badges span { font-size:11px; padding:2px 8px; border-radius:6px; background:var(--paper2); color:var(--muted); }
+  .pub .badges .fa { background:var(--navy); color:#fff; }
+  .pub .badges .prep { background:var(--accent); color:#fff; }
+  mark { background:rgba(232,150,63,0.35); color:inherit; border-radius:3px; padding:0 1px; }
+  .empty { padding:24px 0; color:var(--muted); }
+
+  .foot { padding:30px; text-align:center; color:var(--muted); font-size:12px; letter-spacing:.08em; border-top:1px solid var(--line); }
+
+  .reveal { opacity:0; transform:translateY(16px); transition:opacity .6s, transform .6s; }
+  .reveal.in { opacity:1; transform:none; }
+
+  @media (max-width:900px){
+    .wrap { grid-template-columns:1fr; }
+    .toc { position:sticky; top:62px; z-index:10; flex-direction:row; overflow-x:auto; gap:4px; background:var(--paper); padding:8px 0; margin:0 -4px; scrollbar-width:none; }
+    .toc a { border-left:0; border-bottom:2px solid transparent; white-space:nowrap; padding:6px 10px; }
+    .toc a.active { border-bottom-color:var(--accent); }
+    .skill-row { grid-template-columns:1fr; gap:6px; }
+    html { scroll-padding-top:120px; }
+  }
+  @media (max-width:560px){ .bar .back span, .btn .lbl-long, #expandAll { display:none; } .btn { padding:8px 13px; } .pub { grid-template-columns:1fr; gap:2px; } }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} .reveal{opacity:1;transform:none;transition:none;} .brow .fill,.tl .more{transition:none;} }
+  @media print {
+    .bar, .toc, .pub-tools, .yearchart, .topicchips, .filters-row, .count { display:none !important; }
+    .wrap { display:block; padding:0 12mm; } .hero { padding:12mm 12mm 6mm; }
+    .tl .more { grid-template-rows:1fr !important; } .reveal { opacity:1; transform:none; }
+    body { background:#fff; } section { break-inside:auto; } .pub { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <a class="back" href="./index.html" title="Back to portfolio">ATK.<span>← Portfolio</span></a>
+    <div class="actions">
+      <button class="btn" id="expandAll" type="button" title="Expand or collapse all positions"><span class="lbl-long">Expand all</span></button>
+      <a class="btn solid" href="./cv/Ameer_Tamoor_Khan_CV.pdf" download="Ameer_Tamoor_Khan_CV.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+        <span>PDF<span class="lbl-long"> CV</span></span></a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">Curriculum Vitae</p>
+    <h1>Ameer<br>Tamoor Khan</h1>
+    <p class="role">Assistant Professor, <strong>University of Copenhagen</strong> — AI, computer vision, plant phenotyping, precision agriculture, robotics and edge-deployable intelligent systems.</p>
+    <div class="contacts">
+      <a href="mailto:atk@plen.ku.dk">atk@plen.ku.dk</a>
+      <a href="mailto:drop-in@atkhan.info">drop-in@atkhan.info</a>
+      <a href="https://github.com/AmeerTamoorKhan" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=QWAkVV4AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://orcid.org/0000-0001-6838-992X" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.scopus.com/authid/detail.uri?authorId=57218327607" target="_blank" rel="noopener">Scopus</a>
+      <a href="https://dk.linkedin.com/in/ameer-tamoor-khan-39571076" target="_blank" rel="noopener">LinkedIn</a>
+      <span>+45 71 58 08 01</span><span>+46 790 583 223</span>
+    </div>
+    <div class="metrics" id="metrics">
+      <div class="metric"><b data-count="55" data-suffix="+">0</b><span>Publications</span></div>
+      <div class="metric"><b data-count="40" data-suffix="+">0</b><span>First-author</span></div>
+      <div class="metric"><b data-count="1800" data-suffix="+">0</b><span>Citations</span></div>
+      <div class="metric"><b data-count="24">0</b><span>h-index</span></div>
+      <div class="metric"><b data-count="31">0</b><span>i10-index</span></div>
+      <div class="metric"><b data-count="205">0</b><span>Verified reviews</span></div>
+      <div class="metric"><b data-count="50">0</b><span>Students supervised</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <nav class="toc" id="toc" aria-label="CV sections">
+      <a href="#profile">Profile</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contributions">Contributions</a>
+      <a href="#impact">Impact</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#service">Service</a>
+      <a href="#funding">Funding</a>
+      <a href="#publications">Publications</a>
+      <a href="#development">Development</a>
+    </nav>
+
+    <main>
+      <section id="profile" class="reveal">
+        <h2>Research profile</h2>
+        <p>I am an Assistant Professor at the University of Copenhagen working at the intersection of artificial intelligence, computer vision, plant phenotyping, precision agriculture, robotics, and edge-deployable intelligent systems. My research develops robust, deployable AI pipelines for crop monitoring, plant growth prediction, disease localization, multi-view 3D plant reconstruction, and automated phenotyping workflows.</p>
+        <p class="muted">The work is application-driven: methods move from datasets and laboratory validation to real systems used in phenotyping facilities, field experiments, and resource-constrained computing environments — including high-throughput 3D construction with 3–6 camera systems in the PhenoLab facility and applied work within the IBIS project.</p>
+        <div class="themes">
+          <div class="theme"><h3>Agricultural AI &amp; Phenotyping</h3><p>YOLO-based detection and segmentation of heads, leaves, weeds and disease; multi-crop phenotyping; growth prediction; anomaly-based disease localization.</p></div>
+          <div class="theme"><h3>High-Throughput 3D Plants</h3><p>Multi-view RGB acquisition and 3D construction with 3–6 cameras at PhenoLab for architecture and biomass-related traits.</p></div>
+          <div class="theme"><h3>Edge-Deployable Vision</h3><p>Lightweight models for Raspberry Pi, FPGA, Jetson and other embedded AI platforms.</p></div>
+          <div class="theme"><h3>Robotics &amp; Intelligent Systems</h3><p>Bio-inspired optimization, intelligent control, trajectory planning, autonomous UAVs, and LLM/VLM-guided automation.</p></div>
+        </div>
+      </section>
+
+      <section id="experience" class="reveal">
+        <h2>Experience &amp; education</h2>
+        <div class="filters-row" id="tlFilters">
+          <button class="chip on" data-f="all" type="button">All</button>
+          <button class="chip" data-f="work" type="button">Positions</button>
+          <button class="chip" data-f="edu" type="button">Education</button>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <section id="skills" class="reveal">
+        <h2>Technical skills</h2>
+        <div class="skills" id="skillsList"></div>
+      </section>
+
+      <section id="contributions" class="reveal">
+        <h2>Selected research contributions</h2>
+        <div class="cols">
+          <div><h3>Agricultural AI &amp; plant phenotyping</h3><ul class="list">
+            <li><b>LEAF-Net</b> — unified YOLO-based framework for multi-crop leaf extraction across wheat, barley, rye and triticale; Highly Cited Paper and Editor's Choice.</li>
+            <li>Crop head detection and counting for barley, wheat, rye and triticale, including UAV-based barley head detection with YOLOv10.</li>
+            <li>Plant disease detection on edge devices and unsupervised anomaly detection for disease localization.</li>
+            <li>YOLOv8 weed detection for cotton cultivation and broader precision-agriculture tasks.</li></ul></div>
+          <div><h3>Growth prediction &amp; 3D reconstruction</h3><ul class="list">
+            <li><b>LeafCast</b> — lightweight edge-deployable network for temporal plant growth prediction from image sequences.</li>
+            <li>Multi-view RGB <b>3D plant construction</b> pipelines with 3–6 cameras in PhenoLab.</li>
+            <li>Automated extraction of architectural traits, biomass indicators and growth dynamics.</li></ul></div>
+          <div><h3>Robotics, automation &amp; control</h3><ul class="list">
+            <li>Bio-inspired optimization and control for articulated, biped, mobile and soft robots.</li>
+            <li>Robotic haircutting, trajectory planning, robotic drawing, pose measurement and LLM-guided UAV delivery.</li>
+            <li>LLMs and retrieval-augmented reasoning integrated into robotic planning and task execution.</li></ul></div>
+        </div>
+      </section>
+
+      <section id="impact" class="reveal">
+        <h2>Track record &amp; recognition</h2>
+        <ul class="list">
+          <li><b>Highly Cited Paper</b> and <b>Editor's Choice</b> — <i>LEAF-Net: A Unified Framework for Leaf Extraction and Analysis in Multi-Crop Phenotyping Using YOLOv11</i>.</li>
+          <li>Two publications ranked among the <b>top 1%</b> most cited papers worldwide (Web of Science).</li>
+          <li><b>Hot Paper Award</b>, <i>Science China Information Sciences</i> — <i>Human guided cooperative robotic agents in smart home using beetle antennae search</i>.</li>
+          <li><b>205 verified peer reviews</b> on Web of Science (Publons).</li>
+          <li>HalmTDH featured by Danish agricultural media (<i>Effektivt Landbrug</i>).</li>
+        </ul>
+      </section>
+
+      <section id="teaching" class="reveal">
+        <h2>Teaching, supervision &amp; talks</h2>
+        <div class="cols">
+          <div>
+            <h3>Teaching</h3>
+            <ul class="list">
+              <li><b>Lecturer &amp; Examiner</b>, University of Copenhagen (2024–present) — <i>Data Processing in Environmental Science and Agriculture</i>. Research-based ML lectures, assignment design, project assessment, course examiner.</li>
+              <li><b>Teaching Assistant</b>, The Hong Kong Polytechnic University (2018–2022) — Creative Digital Media Design; Programming Fundamentals; Computational Thinking and Problem Solving; System Programming.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Student supervision — IIT Kharagpur</h3>
+            <div class="bars" id="supBars"></div>
+            <p class="muted" style="font-size:14px">Literature review, problem formulation, methodology, implementation, evaluation and academic writing. Topics include sensor placement, SNN portfolio optimization, truss design, plant disease mapping, image enhancement, audio-classification robustness and BAS/PSO image transformation.</p>
+          </div>
+        </div>
+        <h3 style="margin:22px 0 10px">Webinars, seminars &amp; workshops</h3>
+        <ul class="list" id="talks"></ul>
+      </section>
+
+      <section id="service" class="reveal">
+        <h2>Collaboration &amp; service</h2>
+        <div class="cols">
+          <div><h3>Industry &amp; external collaboration</h3><ul class="list">
+            <li><b>HalmTDH</b> demonstrated at HTDH AP1 Workshop 2025, Nordic Seed, Odder, Denmark, to plant breeders and agronomists.</li>
+            <li><b>Pakistan Railways</b> — led a computer-vision predictive-maintenance system for rail wear detection.</li>
+            <li><b>University of Oulu</b> — LLM-guided autonomous UAVs, robotic automation and VLM-based task planning.</li></ul></div>
+          <div><h3>Conference &amp; workshop organization</h3><ul class="list">
+            <li>TPC Co-Chair, AI &amp; IoT for Medical Education workshop, ICWL-SETE 2025, Hong Kong.</li>
+            <li>TPC Co-Chair, 1st Int. Conf. on Innovating Smart Health with AIoT, Hong Kong, 2025.</li>
+            <li>TPC Co-Chair, 1st Int. Conf. on AIoT Applications in Smart Construction, Hong Kong, 2026.</li>
+            <li>Workshop Chair, ICCSP 2025 — LLMs for Robotics.</li>
+            <li>Workshop Chair, 9th EAI Int. Conf. on Robotic Sensor Networks, Copenhagen, 2025.</li>
+            <li>Session Organizer, 22nd ICNSC, Oulu, Finland, 2025.</li></ul></div>
+          <div><h3>Editorial roles</h3><ul class="list">
+            <li>Assistant Editor, <i>EAI Endorsed Transactions on AI and Robotics</i>.</li>
+            <li>Editorial Board, <i>International Journal of Robotics and Control Systems</i>.</li>
+            <li>Editorial Board, <i>Universal Journal of Computer Sciences and Communications</i>.</li>
+            <li>Guest Editor — edge AI, bio-inspired optimization, intelligent control, robotics, AIoT and neural networks.</li></ul></div>
+        </div>
+      </section>
+
+      <section id="funding" class="reveal">
+        <h2>Funding &amp; grants</h2>
+        <ul class="list">
+          <li><b>6GESS and DigiHealth Visitor Program 2025</b> — collaboration with University of Oulu on bio-inspired algorithms for robotics and LLM-driven systems.</li>
+          <li><b>PolyU Micro 2019</b> — USD 50,000 for a Stewart-platform-based relaxing chair.</li>
+          <li>Proposal development in agricultural AI, plant phenotyping, edge intelligence, digital twins, robotics and LLM/VLM-guided automation.</li>
+        </ul>
+      </section>
+
+      <section id="publications" class="reveal">
+        <h2>Publications</h2>
+        <div class="pub-tools">
+          <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="q" type="search" placeholder="Search title, co-author, venue…" aria-label="Search publications"></label>
+          <label class="toggle"><input type="checkbox" id="firstOnly"> First-author only</label>
+        </div>
+        <div class="yearchart" id="yearChart" aria-label="Publications per year — click a bar to filter"></div>
+        <div class="topicchips" id="topicChips"></div>
+        <p class="count" id="pubCount"></p>
+        <ol class="pubs" id="pubList"></ol>
+        <p class="muted" style="margin-top:18px;font-size:14px">Full and up-to-date list:
+          <a href="https://scholar.google.com/citations?user=QWAkVV4AAAAJ" target="_blank" rel="noopener">Google Scholar</a> ·
+          <a href="https://orcid.org/0000-0001-6838-992X" target="_blank" rel="noopener">ORCID</a> ·
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=57218327607" target="_blank" rel="noopener">Scopus</a></p>
+      </section>
+
+      <section id="development" class="reveal">
+        <h2>Professional development</h2>
+        <ul class="list">
+          <li><b>Introduction to University Pedagogy</b>, University of Copenhagen, 2024.</li>
+          <li><b>Be An Effective Teaching Assistant</b>, The Hong Kong Polytechnic University, 2018.</li>
+        </ul>
+        <p class="muted" style="margin-top:16px">References available upon request.</p>
+      </section>
+    </main>
+  </div>
+  <div class="foot">© 2026 Ameer Tamoor Khan · <a href="./index.html">Portfolio</a> · <a href="./cv/Ameer_Tamoor_Khan_CV.pdf" download>Download PDF</a></div>
+
+<script src="./cv/cv-data.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  /* ---------- timeline ---------- */
+  const TL = [
+    { k:'work', when:'Jun 2026 – present', title:'Assistant Professor', org:'University of Copenhagen · Copenhagen, Denmark', pts:[
+      'AI, computer vision and data-driven phenotyping methods for plant and environmental science, with deployable image-analysis workflows for controlled and field experiments.',
+      'Contributing to the <b>IBIS project</b>: automated plant image analysis, high-throughput phenotyping and reconstruction of plant structure and growth.',
+      'High-throughput <b>3D construction pipelines</b> using <b>3–6 synchronized cameras</b> in the <b>PhenoLab</b> facility for architecture analysis and biomass-related traits.',
+      'Extending lightweight models for growth prediction, leaf/head detection, disease localization and real-time crop monitoring on edge devices.']},
+    { k:'work', when:'Apr 2023 – Jun 2026', title:'Postdoctoral Researcher', org:'University of Copenhagen · Copenhagen, Denmark', pts:[
+      'AI and computer-vision systems for agricultural phenotyping: multi-object detection, instance segmentation, temporal tracking, growth prediction and 3D reconstruction.',
+      'Built <a href="https://halmtdh.atkhan.info/" target="_blank" rel="noopener"><b>HalmTDH</b></a>, a real-time web platform for wheat, barley, rye and triticale image analysis; recognized by <i>Effektivt Landbrug</i>.',
+      'Curated multi-source cereal head and leaf datasets under diverse field and phenotyping conditions.',
+      'Developed <b>LeafCast</b> for temporal plant growth prediction from image time-series.',
+      'Unsupervised and semi-supervised disease localization for annotation-light lesion mapping.']},
+    { k:'work', when:'Nov 2022 – 2023', title:'Postdoctoral Researcher', org:'The Hong Kong Polytechnic University · Hong Kong', pts:[
+      'Deep learning on embedded hardware, including FPGA-based YOLOv7 for real-time elderly fall detection.',
+      'Deployment-aware AI for resource-constrained systems.']},
+    { k:'edu', when:'2018 – 2022', title:'Ph.D.', org:'The Hong Kong Polytechnic University · Hong Kong', pts:[
+      'Thesis: <i>Metaheuristic-Based Control Framework for Articulated Robots in Smart Spaces</i>.']},
+    { k:'work', when:'2021 – 2022', title:'Ph.D. Exchange Student', org:'Lund University · Lund, Sweden', pts:[
+      'Multi-fidelity optimization with HyperMapper for a KUKA LBR 7-DoF manipulator.',
+      'Cost-aware strategies combining simulated and real experiments to reduce physical robot trials.']},
+    { k:'work', when:'2017 – 2018', title:'Research Assistant', org:'The Hong Kong Polytechnic University · Hong Kong', pts:[
+      'Built and tested pneumatic soft robotic grippers with joystick-controlled setups.',
+      'Vision-based autonomous control for soft manipulation: detection, tracking and grasp monitoring.',
+      'Kinematic and behavioural models for compliant robotic systems.']},
+    { k:'edu', when:'2013 – 2017', title:'B.S. Electrical Engineering', org:'Pakistan Institute of Engineering and Applied Sciences · Pakistan', pts:[
+      'Thesis: <i>Tremor Detection and Minimization using Non-invasive Techniques</i>.', 'GPA 3.85 / 4.00.']},
+  ];
+  const tl = $('#timeline');
+  tl.innerHTML = TL.map((e,i) => `
+    <div class="tl ${e.k}${i<2?' open':''}" data-k="${e.k}">
+      <div class="tl-head" role="button" tabindex="0" aria-expanded="${i<2}">
+        <h3>${e.title}<span class="chev">▶</span></h3><span class="when">${e.when}</span>
+      </div>
+      <div class="org">${e.org}</div>
+      <div class="more"><div><ul>${e.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div></div>
+    </div>`).join('');
+  const toggleTl = el => { el.classList.toggle('open'); el.querySelector('.tl-head').setAttribute('aria-expanded', el.classList.contains('open')); };
+  tl.addEventListener('click', e => { const h=e.target.closest('.tl-head'); if(h) toggleTl(h.parentElement); });
+  tl.addEventListener('keydown', e => { const h=e.target.closest('.tl-head'); if(h && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); toggleTl(h.parentElement); } });
+  $('#tlFilters').addEventListener('click', e => {
+    const b=e.target.closest('.chip'); if(!b) return;
+    document.querySelectorAll('#tlFilters .chip').forEach(c=>c.classList.toggle('on', c===b));
+    tl.querySelectorAll('.tl').forEach(el => el.hidden = !(b.dataset.f==='all' || el.dataset.k===b.dataset.f));
+  });
+  let allOpen=false;
+  $('#expandAll').addEventListener('click', () => {
+    allOpen=!allOpen;
+    tl.querySelectorAll('.tl').forEach(el => { el.classList.toggle('open', allOpen); el.querySelector('.tl-head').setAttribute('aria-expanded', allOpen); });
+    $('#expandAll .lbl-long').textContent = allOpen ? 'Collapse all' : 'Expand all';
+  });
+
+  /* ---------- skills ---------- */
+  const SK = [
+    ['Deep learning', ['PyTorch','TensorFlow','YOLO family','Custom architectures','Training & evaluation','Deployment']],
+    ['Agricultural vision', ['Head detection','Leaf extraction','Instance segmentation','Weed detection','Disease localization','Growth prediction','Multi-view imaging','3D reconstruction','High-throughput phenotyping']],
+    ['Programming & hardware', ['Python','C++','Embedded systems','FPGA','Arduino','Raspberry Pi','Jetson','Linux AI deployment']],
+    ['Robotics & optimization', ['Bio-inspired optimization','Trajectory optimization','Model-free control','UAVs','Mobile robotics','Soft robotics','Intelligent automation']],
+    ['Deployment & MLOps', ['Real-time web apps','Edge inference','Reproducible ML','Data pipelines','Large agricultural datasets']],
+  ];
+  $('#skillsList').innerHTML = SK.map(([h,t]) => `<div class="skill-row"><h3>${h}</h3><div class="tags">${t.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div>`).join('');
+
+  /* ---------- supervision + talks ---------- */
+  const SUP = [['LLM & VLM applications (current)',25],['Sustainable optimization with spiking neural networks',20],['Beetle Antennae Search for portfolio & image analysis',5]];
+  $('#supBars').innerHTML = SUP.map(([l,n]) => `<div class="brow"><div><div class="lbl">${l}</div><div class="track"><div class="fill" data-w="${n/25*100}"></div></div></div><b>${n}</b></div>`).join('');
+  const TALKS = [
+    ['2026','Toward Intelligent Robotic Haircutting — IWMMA 2026, Krasnoyarsk','https://ameertamoorkhan.github.io/html-lab/iwmma2026-haircutting/'],
+    ['2026','Neural Networks Crash Course — hands-on workshop, PLEN, UCPH','https://ameertamoorkhan.github.io/html-lab/nn-workshop/'],
+    ['2025','Basic Introduction to Machine Learning — PLEN, UCPH',''],
+    ['2025','HalmTDH demonstration — HTDH AP1 Workshop, Nordic Seed, Odder','https://halmtdh.atkhan.info/'],
+    ['2024','Unsupervised Anomaly Detection in Plant Disease Localization — Lunch Box Seminar, PLEN',''],
+    ['2024','SMART-AG: Semi-Supervised Model Assistance and Refinement for Agricultural Monitoring on Edge Devices',''],
+    ['2024','Prompt Engineering: Unleashing the Power of Language Models in Real-World Applications — University of Oulu',''],
+    ['2023','HalmTDH: Leaf and Head Count Using Computer Vision — Lunch Box Seminar, PLEN',''],
+    ['2018','Introduction to Machine Learning using Python — IEEE PIEAS Student Branch',''],
+  ];
+  $('#talks').innerHTML = TALKS.map(([y,t,u]) => `<li><span class="muted" style="font-family:'Space Mono',monospace;font-size:12px">${y}</span> &nbsp;${u?`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`:t}</li>`).join('');
+
+  /* ---------- publications ---------- */
+  const PUBS = (window.CV_PUBS||[]);
+  const state = { q:'', year:null, topic:null, first:false };
+  const years = [...new Set(PUBS.filter(p=>p.status==='published').map(p=>p.year))].sort((a,b)=>a-b);
+  const topics = [...new Set(PUBS.flatMap(p=>p.topics))].filter(t=>t!=='Other');
+
+  function matches(p, ignore){
+    if(state.first && !p.first) return false;
+    if(ignore!=='year' && state.year!==null && !(p.year===state.year && p.status==='published')) return false;
+    if(ignore!=='topic' && state.topic && !p.topics.includes(state.topic)) return false;
+    if(state.q){ const hay=(p.title+' '+p.authors.replace(/§ATK§/g,'A.T. Khan')+' '+p.venue+' '+p.detail).toLowerCase();
+      if(!state.q.split(/\s+/).every(w=>hay.includes(w))) return false; }
+    return true;
+  }
+  function hl(s){
+    s=esc(s); if(!state.q) return s;
+    state.q.split(/\s+/).filter(w=>w.length>1).forEach(w=>{ s=s.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![^<]*>)','gi'),'<mark>$1</mark>'); });
+    return s;
+  }
+  function renderChart(){
+    const counts = years.map(y => PUBS.filter(p=>p.year===y && p.status==='published' && matches(p,'year')).length);
+    const max = Math.max(1, ...years.map(y=>PUBS.filter(p=>p.year===y && p.status==='published').length));
+    $('#yearChart').innerHTML = years.map((y,i)=>`<button class="ybar${state.year===y?' on':''}" data-y="${y}" type="button" title="${counts[i]} in ${y}">
+      <s style="bottom:calc(${counts[i]/max*100}% + 2px)">${counts[i]||''}</s><i style="height:${Math.max(counts[i]?4:0,counts[i]/max*100)}%"></i><em>'${String(y).slice(2)}</em></button>`).join('');
+  }
+  function renderTopics(){
+    const all = PUBS.filter(p=>matches(p,'topic')).length;
+    $('#topicChips').innerHTML = `<button class="chip${!state.topic?' on':''}" data-t="" type="button">All topics<span class="n">${all}</span></button>` +
+      topics.map(t=>{ const n=PUBS.filter(p=>p.topics.includes(t)&&matches(p,'topic')).length;
+        return `<button class="chip${state.topic===t?' on':''}" data-t="${esc(t)}" type="button">${esc(t)}<span class="n">${n}</span></button>`; }).join('');
+  }
+  function renderList(){
+    const list = PUBS.filter(p=>matches(p));
+    list.sort((a,b)=> (b.status==='prep')-(a.status==='prep') || (b.year||0)-(a.year||0));
+    $('#pubCount').textContent = `Showing ${list.length} of ${PUBS.length}` + (state.year?` · ${state.year}`:'') + (state.topic?` · ${state.topic}`:'');
+    $('#pubList').innerHTML = list.length ? list.map(p=>{
+      const authors = hl(p.authors).replace(/§ATK§/g,'<b>A.T. Khan</b>');
+      const scholar = 'https://scholar.google.com/scholar?q=' + encodeURIComponent('"'+p.title+'"');
+      return `<li class="pub"><div class="yr">${p.status==='prep'?'—':p.year}</div><div>
+        <div class="t"><a href="${scholar}" target="_blank" rel="noopener" title="Find on Google Scholar">${hl(p.title)}</a></div>
+        <div class="a">${authors}</div>
+        <div class="v"><i>${hl(p.venue)}</i>${p.detail&&p.detail!==String(p.year)?', '+esc(p.detail):''}</div>
+        <div class="badges">${p.status==='prep'?'<span class="prep">In preparation</span>':''}${p.first?'<span class="fa">First author</span>':''}${p.topics.filter(t=>t!=='Other').map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+      </div></li>`; }).join('') : '<li class="empty">No publications match these filters.</li>';
+  }
+  const renderPubs = () => { renderChart(); renderTopics(); renderList(); };
+  $('#q').addEventListener('input', e => { state.q=e.target.value.trim().toLowerCase(); renderPubs(); });
+  $('#firstOnly').addEventListener('change', e => { state.first=e.target.checked; renderPubs(); });
+  $('#yearChart').addEventListener('click', e => { const b=e.target.closest('.ybar'); if(!b) return; const y=+b.dataset.y; state.year = state.year===y?null:y; renderPubs(); });
+  $('#topicChips').addEventListener('click', e => { const b=e.target.closest('.chip'); if(!b) return; state.topic = b.dataset.t || null; renderPubs(); });
+  renderPubs();
+
+  /* ---------- reveal, counters, bars, scrollspy ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countUp(el){
+    const target=+el.dataset.count, suf=el.dataset.suffix||'';
+    if(reduce){ el.textContent=target.toLocaleString('en')+suf; return; }
+    const t0=performance.now(), D=1200;
+    (function f(t){ const k=Math.min(1,(t-t0)/D), v=Math.round(target*(1-Math.pow(1-k,3)));
+      el.textContent=v.toLocaleString('en')+(k===1?suf:''); if(k<1) requestAnimationFrame(f); })(t0);
+  }
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.fill[data-w]').forEach(f=>f.style.width=f.dataset.w+'%');
+      io.unobserve(e.target); }), { threshold:0.08 });
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    const mo = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.querySelectorAll('[data-count]').forEach(countUp); mo.disconnect(); } }));
+    mo.observe($('#metrics'));
+    const links=[...document.querySelectorAll('#toc a')];
+    const spy = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){
+      links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+e.target.id));
+      const act=links.find(a=>a.classList.contains('active')); if(act && innerWidth<=900){ const tc=act.parentElement; tc.scrollTo({left:act.offsetLeft-tc.clientWidth/2+act.clientWidth/2, behavior:'smooth'}); } } }),
+      { rootMargin:'-30% 0px -60% 0px' });
+    document.querySelectorAll('main section').forEach(s=>spy.observe(s));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+    document.querySelectorAll('[data-count]').forEach(countUp);
+    document.querySelectorAll('.fill[data-w]').forEach(f=>f.style.width=f.dataset.w+'%');
+  }
+  window.addEventListener('beforeprint', () => { document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')); state.q=''; state.year=null; state.topic=null; state.first=false; renderPubs(); });
+})();
+</script>
+</body>
+</html>
